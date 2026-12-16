@@ -1,10 +1,16 @@
 # 幻想乡浮生 · 夜樱长卷
 
-**候选版 0.16.16**　[回到首页](../README.md) · [开场预览](#离线赏阅) · [查看源码](src/card.json) · [核对记录](CHECKS.md)
+**候选版 0.16.17**　[回到首页](../README.md) · [开场预览](#离线赏阅) · [查看源码](src/card.json) · [核对记录](CHECKS.md)
 
 ![第 1 天，暴雨中的魔法森林](gallery/rain.jpg)
 
 第四个开场里，你到魔理沙家避雨。坩埚里的药水溅出来，一颗彩斑蘑菇突然长出了两条腿，眼看就要钻进地板缝里。抓住它，魔理沙答应请你喝热蘑菇汤。
+
+## 0.16.17 开局与读档
+
+自由开局请直接写明已有现金和随身物品。首轮结算后在「你」核对余额和行囊。预设开场已统一使用物品库存。日历按每月十日换算，过夜只推进游戏日。如需自定义起算日期，在首次行动前核对 MVU 的「活动 → 历日基准」，不要把面板折算后的日期反写进去。
+
+更新不会重发旧档的初始物品或重算过去收支。旧档已有的错误余额和日期不会自动恢复。覆盖导入后若长卷暂时不见，请重启酒馆再打开存档。
 
 ## 选一个版本
 
@@ -58,6 +64,6 @@ python -X utf8 preview.py
 
 《东方 Project》非官方、非商业同人作品。配图借助 AI 生成。战力、地理连通、日程、气候奇景、关系和房屋设计均含同人演绎。以作品原文核对设定，勿据此认定角色固定行踪或官方胜负。
 
-本版基于《幻想乡浮生》正式卡 0.16.16，保留既有开场、人物设定和世界书文字。原卡为 punchchildren 的 *Touhou Grand Gensokyo Adventure*，世界书沿革包括 hebelover 的 *Touhou-AkyuuKnowledge*。原卡说明还提及 pitanon 的叙事者描述。卡内保留原作者说明及改版记录。详见[创作与来源说明](../README.md#免责声明与创作说明)。
+本版基于《幻想乡浮生》正式卡 0.16.17，保留既有开场、人物设定和世界书文字。原卡为 punchchildren 的 *Touhou Grand Gensokyo Adventure*，世界书沿革包括 hebelover 的 *Touhou-AkyuuKnowledge*。原卡说明还提及 pitanon 的叙事者描述。卡内保留原作者说明及改版记录。详见[创作与来源说明](../README.md#免责声明与创作说明)。
 
 另参见[资料库的来源与许可说明](https://github.com/644-L/touhou-gensokyo--kb/blob/main/NOTICE.md)、[人物资料逐页来源](https://github.com/644-L/touhou-gensokyo--kb/blob/main/characters/SOURCES.md)与[各卷地理依据](https://github.com/644-L/touhou-gensokyo--kb/blob/main/locations/atlas/SOURCES.md)。人物页保留资料链接。THBWiki 页面贡献者的文字按原页标注，未另行声明的适用 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)。本项目不对原作、引文及其他作者的内容另行授权。
