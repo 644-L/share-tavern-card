@@ -1,0 +1,9 @@
+{
+  "name":"windfall-night-scroll",
+  "description":"浮生 · 夜樱长卷，风物篇的深色连续阅读视图",
+  "version":"2.0.0-rc.1",
+  "private":true,
+  "type":"module",
+  "exports":{".":"./index.mjs","./client":"./client.js"},
+  "dsh":{"client":{"platform":"web","inject":["dsh-tavern-plugin"]}}
+}

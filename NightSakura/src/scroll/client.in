@@ -1,0 +1,288 @@
+window.__ModuleLoader__.load({
+ id:'windfall-night-scroll',
+ factory(require){
+  const R=require('react'), h=R.createElement, art=/*ART*/, css=/*CSS*/, skin=/*SKIN*/
+  const modes={native:'原宽',wide:'展卷',full:'满幅'},widthKey='windfall-night-scroll.width.v1'
+  let width='wide'
+  try{const saved=localStorage.getItem(widthKey);if(Object.hasOwn(modes,saved))width=saved}catch{}
+  const panes=new WeakMap(),widthListeners=new Set()
+  function chooseWidth(mode){
+   if(width===mode)return
+   width=mode
+   try{localStorage.setItem(widthKey,mode)}catch{}
+   widthListeners.forEach(f=>f(mode))
+  }
+  // Shared by the currently mounted turns. Never write the host theme or width preferences.
+  function attach(node,id){
+   const chat=node.closest('[data-conversation-content][data-conversation-variant="main"]')
+   const frame=chat?.closest('[data-dsh-center-col]')?.parentElement?.parentElement
+   if(!frame?.matches('[class*="_frame"]')||chat.dataset.conversationSession!==id)return
+   let item=panes.get(chat)
+   if(!item){
+    const style=document.createElement('style')
+    style.dataset.fsNightStyle=''
+    const key=CSS.escape(id)
+    const host='[data-conversation-content][data-conversation-session="'+key+'"]'
+    // Keep styles inert when a different session, gallery, or the built-in turn view is shown.
+    const root='body.dsh-tavern-shell-active [class*="_frame"]:has(> [class*="_centerCol"] > [data-dsh-center-col] '+host+'[data-fs-layout]):has([data-tavern-view-tab="chat"][aria-selected="true"])'
+    style.textContent=skin.replaceAll('/*ROOT*/',root)
+    const applyWidth=value=>{chat.dataset.fsLayout=value}
+    applyWidth(width)
+    widthListeners.add(applyWidth)
+    document.head.appendChild(style)
+    // The host also restores its old width asynchronously on session changes.
+    // Hand control back only on an actual interaction with its own handle.
+    function manual(event){
+     if(event.button===0 && event.target.closest('[data-width-handle]'))chooseWidth('native')
+    }
+    chat.addEventListener('pointerdown',manual)
+    item={refs:0,dispose(){
+     chat.removeEventListener('pointerdown',manual);widthListeners.delete(applyWidth)
+     style.remove();delete chat.dataset.fsLayout;panes.delete(chat)
+    }}
+    panes.set(chat,item)
+   }
+   item.refs++
+   return ()=>{if(!--item.refs)item.dispose()}
+  }
+  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null
+  const names=Object.keys(art.places).sort((a,b)=>b.length-a.length)
+  const keyOf=loc=>names.find(k=>String(loc||'').includes(k))
+  const canon=s=>own(art.aliases,s)||s
+  const btn=(label,click,attrs={})=>h('button',{type:'button',onClick:click,...attrs},label)
+  const paths={
+   mist:'M3 7h12m-7 5h13M2 12h2m0 5h9m4 0h3',
+   rain:'M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 1 1 1 7H6ZM9 17l-1 3m7-3-1 3',
+   pour:'M6 13a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 1 1 1 7H6ZM7 16l-2 5m8-5-2 5m8-5-2 5',
+   snow:'M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4m10 12-1-4 4-1M7 18l1-4-4-1m16-2-4-1 1-4',
+   sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m-14 0 1.5-1.5m11-11L19 5',
+   moon:'M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z',
+   glow:'M10 3Q10 12 2 13q8 1 8 9 1-8 8-9-7-1-8-10Zm9-1v6m-3-3h6',
+   petal:'M12 12C-2 4 9-1 12 6c3-7 14-2 0 6Zm0 0C16-1 29 12 18 13c7 8-5 13-6-1ZM12 12C8-1-5 12 6 13c-7 8 5 13 6-1Z',
+   旅图:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17',
+   人物:'M17 8a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM3 21c1-5 4-6 9-6s8 1 9 6',
+   手记:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9l4 1m-4 3 4 1',
+   赏景:'M2 4h20v16H2zM2 17l6-7 6 7 3-4 5 5M18 9a1.7 1.7 0 1 1-3.4 0A1.7 1.7 0 1 1 18 9Z',
+   卷首:'M5 4h14M5 14l7-7 7 7m-7-7v14',
+   返回:'M10 5l-7 7 7 7M4 12h12q5 0 5 5',
+   前往:'M9 5l7 7-7 7'
+  }
+  const icon=k=>h('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.55,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:paths[k]}))
+  const labeled=(k,label=k)=>h(R.Fragment,null,icon(k),label)
+  const sheets=new WeakMap()
+  function addSheet(doc){
+   let sheet=sheets.get(doc)
+   if(!sheet){
+    const style=doc.createElement('style')
+    style.textContent=css
+    style.dataset.fsReading=''
+    doc.head.appendChild(style)
+    sheet={style,count:0}
+    sheets.set(doc,sheet)
+   }
+   sheet.count++
+   return ()=>{if(!--sheet.count){sheet.style.remove();sheets.delete(doc)}}
+  }
+  const sizeKey='windfall-night-scroll.font.v3',sizes=[15,16,17,18,19,20,21,22],listeners=new Set()
+  const defaultSize=16
+  let size=defaultSize
+  try{
+   const saved=Number(localStorage.getItem(sizeKey))
+   if(sizes.includes(saved))size=saved
+   else if(localStorage.getItem('windfall-night-scroll.font.v2')==='15')size=15
+  }catch{}
+  const subscribe=f=>{listeners.add(f);return ()=>listeners.delete(f)}
+  const resize=d=>{size=Math.min(22,Math.max(15,size+d));try{localStorage.setItem(sizeKey,String(size))}catch{};listeners.forEach(f=>f(size))}
+  /*WEATHER*/
+  const motionKey='windfall-night-scroll.motion.v1',motionListeners=new Set()
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+  let enabled=true
+  try{enabled=localStorage.getItem(motionKey)!=='off'}catch{}
+  function toggleMotion(){
+   enabled=!enabled
+   if(enabled)played.clear()
+   try{localStorage.setItem(motionKey,enabled?'on':'off')}catch{}
+   motionListeners.forEach(f=>f())
+  }
+  function useMotion(){
+   const readMotion=()=>reduced.matches?'system':enabled?'soft':'off'
+   const [mode,set]=R.useState(readMotion)
+   R.useEffect(()=>{
+    const notify=()=>set(readMotion())
+    motionListeners.add(notify);reduced.addEventListener('change',notify);notify()
+    return ()=>{motionListeners.delete(notify);reduced.removeEventListener('change',notify)}
+   },[])
+   return mode
+  }
+  // A bounded record survives the host unloading older turns during a long scroll.
+  const played=new Set()
+  function cueOnSight(root,game,turn){
+   if(!window.IntersectionObserver)return
+   const prefix=game+'/'+turn+'/'
+   const selector='.fs-head,.fs-trace,.fs-prose .dsh-tavern-illustration .dsh-tavern-image-preview img'
+   const io=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+     if(!entry.isIntersecting)continue
+     const node=entry.target
+     if(!root.contains(node)){io.unobserve(node);continue}
+     const photo=node.tagName==='IMG'
+     if(photo&&(!node.complete||!node.naturalWidth))continue
+     io.unobserve(node)
+     const key=prefix+(photo?'photo'+Array.from(root.querySelectorAll('.dsh-tavern-image-preview img')).indexOf(node):node.className)
+     if(played.has(key))continue
+     played.add(key)
+     if(played.size>320)played.delete(played.values().next().value)
+     const target=photo?node.closest('.dsh-tavern-image-preview'):node
+     target.setAttribute('data-fs-cue','')
+    }
+   },{rootMargin:'0px 0px -16% 0px'})
+   function loaded(e){
+    if(e.target.matches(selector)){
+     io.unobserve(e.target)
+     io.observe(e.target)
+    }
+   }
+   root.addEventListener('load',loaded,true)
+   root.querySelectorAll(selector).forEach(node=>io.observe(node))
+   return ()=>{
+    io.disconnect();root.removeEventListener('load',loaded,true)
+    root.querySelectorAll('[data-fs-cue]').forEach(node=>node.removeAttribute('data-fs-cue'))
+   }
+  }
+  function Sky({kind}){
+   const count={rain:14,pour:22,snow:11,glow:9,petal:8}[kind]||0
+   return h('div',{className:'fs-air','aria-hidden':true},
+    ...Array.from({length:count},(_,i)=>h('i',{key:i,style:{
+     left:((i*37+11)%103)+'%',top:((i*71+5)%77)+'%',
+     '--lag':(-((i*23)%47)/10)+'s','--depth':(.38+(i%5)*.105),
+     '--drift':((i%3-1)*17+19)+'px'
+    }})))
+  }
+  return {name:'windfall-night-scroll',inject:['tavernUi'],apply(ctx){
+   const ui=ctx.tavernUi
+   const url=k=>ui.assetUrl(k)
+   const read=(gameId,turn,history=false)=>ui.callHost('windfall-night-scroll/read',{gameId,turn,history})
+   let queue=Promise.resolve()
+   function Banner({gameId,turn,settled,text,lines}){
+    const [row,set]=R.useState(null),[tab,open]=R.useState(''),[who,person]=R.useState(''),[pin,select]=R.useState('')
+    const [serial,bump]=R.useState(0), [history,result]=R.useState(null),[error,warn]=R.useState('')
+    const banner=R.useRef(null),dialog=R.useRef(null),target=R.useRef(null),seq=R.useRef(0)
+    const loc=String(row?.location||''),place=keyOf(loc),parts=loc.split(/[·・›＞]/).filter(Boolean)
+    const heading=parts.pop()||(row?'浮生记事':'幻想乡浮生')
+    const when=[row?.day!=null?'第 '+row.day+' 天':'',row?.period].filter(Boolean).join('　')
+    const stamp=[when,row?.weather].filter(Boolean).join('　')
+    const region=parts.join(' · ')
+    const sky=fsAtmosphere(row?.weather)
+    const light=/夜|凌晨|子时/.test(row?.period)?'night':/黄昏|傍晚|日暮|夕/.test(row?.period)?'dusk':/黎明|清晨|拂晓/.test(row?.period)?'dawn':''
+    const [speakers,setSpeakers]=R.useState([])
+    const roster=[...new Set([...(row?.present||[]),...(lines||[]).map(l=>l.speaker),...speakers].filter(Boolean).map(canon))]
+    R.useEffect(()=>{
+     if(!settled)return
+     let stopped=false,requested=false,timer,unsubscribe
+     function load(){
+      if(requested||stopped)return
+      requested=true
+      queue=queue.then(async()=>{
+       if(stopped)return
+       const data=await read(gameId,turn)
+       if(stopped)return
+       if(data){set(data);warn('')}
+       else {
+        warn('暂未结算，点这里刷新')
+        if(!serial)unsubscribe=ui.watchTurnState(gameId,s=>{
+         if(!stopped&&s.turn===turn&&s.settled&&!s.busy)bump(1)
+        })
+       }
+      }).catch(()=>{if(!stopped)warn('重试读取场景')})
+     }
+     const io=new IntersectionObserver(entries=>{
+      clearTimeout(timer)
+      if(entries.some(e=>e.isIntersecting))timer=setTimeout(load,120)
+     },{rootMargin:'180px'})
+     io.observe(banner.current)
+     return ()=>{stopped=true;io.disconnect();unsubscribe?.();clearTimeout(timer)}
+    },[gameId,turn,settled,text,serial])
+    R.useEffect(()=>{
+     if(!tab)return
+     const element=dialog.current
+     if(!element.open)element.showModal()
+     return ()=>{seq.current++}
+    },[tab])
+    function display(name){
+     if(name==='人物'){
+      const labels=banner.current.closest('.fs-scroll').querySelectorAll('.fs-prose .fs-portrait>div>b')
+      setSpeakers(Array.from(labels,n=>n.textContent.trim()))
+     }
+     person('');select('');result(null);open(name)
+    }
+    async function jump(value){
+     if(!Number.isSafeInteger(value)||value<1)return
+     const ticket=++seq.current
+     result({message:'正在翻阅…'})
+     try{
+      const data=await read(gameId,value,true)
+      if(ticket===seq.current)result(data||{message:'没有这一轮，或仍在结算。'})
+     }catch{if(ticket===seq.current)result({message:'读取失败，请稍后重试。'})}
+    }
+    function pane(){
+     if(tab==='赏景')return place?h('figure',{className:'fs-view'},h('img',{className:'fs-pic',src:url(art.places[place]),alt:place}),h('figcaption',null,loc)):h('p',null,'这里还没有收录配图。')
+     if(tab==='旅图')return h(R.Fragment,null,
+      h('div',{className:'fs-map'},h('img',{src:url('atlas.png'),alt:'幻想乡全境'}),
+       ...Object.entries(art.pins).map(([k,[x,y]])=>btn('',()=>select(k),{key:k,className:'fs-pin'+(loc.includes(k)?' here':''),title:k,'aria-label':k,onMouseEnter:()=>select(k),onFocus:()=>select(k),style:{left:x+'%',top:y+'%'}}))),
+      h('p',null,pin||loc||'点图钉查看地名'))
+     if(tab==='人物'){
+      if(!who)return roster.length?h('div',{className:'fs-roster'},...roster.map(k=>{
+       const photo=own(art.portraits,k)
+       return btn(h(R.Fragment,null,photo?h('img',{src:url(photo),loading:'lazy',alt:''}):h('span',{className:'fs-monogram'},k[0]),h('strong',null,k),icon('前往')),()=>person(k),{key:k,className:'fs-item'})
+      })):h('p',null,'本轮暂无人物记录。')
+      const file=own(art.portraits,who)
+      return h(R.Fragment,null,btn(labeled('返回','本轮人物'),()=>person(''),{className:'fs-return'}),
+       h('div',{className:'fs-profile'},file?h('img',{className:'fs-face',src:url(file),alt:who}):null,
+        h('div',null,h('h3',null,who),h('dl',null,...Object.entries(own(art.bio,who)||{}).map(([k,v])=>h(R.Fragment,{key:k},h('dt',null,k),h('dd',null,v)))))))
+     }
+     return h(R.Fragment,null,h('form',{onSubmit:e=>{e.preventDefault();jump(target.current.valueAsNumber)}},
+      h('input',{type:'number',min:1,required:true,defaultValue:turn,ref:target,'aria-label':'轮次'}),h('button',{type:'submit'},'翻阅这一轮')),
+      history?.text?h('div',{className:'fs-history'},h('h3',null,'第 '+history.turn+' 轮　'+history.location),history.text):h('p',null,history?.message||'输入轮次查看旧文，不改变进度。'))
+    }
+    return h('div',{ref:banner,className:'fs-head','data-sky':sky,'data-light':light},
+     place?h('img',{key:place,className:'fs-land',src:url(art.places[place]),alt:'',onLoad:e=>{e.currentTarget.dataset.ready=''},onError:e=>{e.currentTarget.hidden=true}}):null,
+     sky?h(Sky,{key:sky,kind:sky}):null,
+     h('div',{className:'fs-ribbon'},h('div',{className:'fs-scene'},
+      region?h('div',{className:'fs-region',title:region},region):null,
+      h('div',{className:'fs-heading'},h('div',{className:'fs-title',title:loc},heading),h('span',{className:'fs-seal'},'浮生')),
+      h('div',{className:'fs-meta',title:stamp},error?btn(error,()=>bump(x=>x+1)):sky?
+       h(R.Fragment,null,when,icon(light==='night'&&sky==='sun'?'moon':sky),String(row.weather)):stamp||('第 '+turn+' 轮'))),
+      h('div',{className:'fs-tools'},...['旅图','人物','手记','赏景'].map(k=>btn(labeled(k),()=>display(k),{key:k})))),
+     tab?h('dialog',{ref:dialog,className:'fs-detail','aria-label':tab,'data-page':tab,onClose:()=>open(''),onClick:e=>{if(e.target===dialog.current)dialog.current.close()}},
+      h('div',null,h('div',{className:'fs-top'},h('strong',null,labeled(tab)),btn(labeled('返回','返回长卷'),()=>dialog.current.close())),pane())):null)
+   }
+   function Scroll(props){
+    const [font,set]=R.useState(size)
+    R.useEffect(()=>subscribe(set),[])
+    const root=R.useRef(null),[mode,setMode]=R.useState(width)
+    const motion=useMotion()
+    R.useEffect(()=>{if(motion==='soft')return cueOnSight(root.current,props.gameId,props.turn)},[motion,props.gameId,props.turn])
+    R.useLayoutEffect(()=>addSheet(root.current.ownerDocument),[])
+    R.useLayoutEffect(()=>attach(root.current,props.gameId),[props.gameId])
+    R.useLayoutEffect(()=>{setMode(width);widthListeners.add(setMode);return ()=>widthListeners.delete(setMode)},[])
+    return h('div',{ref:root,className:'fs-scroll',style:{'--fs-font':font+'px'},'data-turn':props.turn,'data-fs-motion':motion},
+     h(Banner,{key:props.gameId+'/'+props.turn,gameId:props.gameId,turn:props.turn,settled:props.settled,lines:props.lines,text:props.settled?props.text:''}),
+     h('div',{className:'fs-prose'},props.children),
+     h('div',{className:'fs-tail'},
+      btn(labeled('卷首'),e=>e.currentTarget.closest('.fs-scroll').scrollIntoView({block:'start',behavior:'instant'})),
+      h('span',{className:'fs-trace'}),
+      btn(motion==='system'?'系统减效':motion==='soft'?'动效 开':'动效 关',toggleMotion,{
+       className:'fs-motion',disabled:motion==='system','aria-label':'长卷动效','aria-pressed':motion==='soft',
+       title:motion==='system'?'已跟随系统减少动态效果':'开关长卷的插图、天气和楼层过渡'
+      }),
+      h('span',{className:'fs-width',role:'group','aria-label':'正文宽度'},
+       ...Object.entries(modes).map(([value,label])=>btn(label,()=>chooseWidth(value),{
+        key:value,'aria-pressed':value===mode,title:{native:'使用酒馆原本的宽度，可拖动正文两侧调整',wide:'随中间栏加宽，最多 1240 像素',full:'用满中间栏，保留两侧操作空间'}[value]}))),
+      btn('－',()=>resize(-1),{disabled:font<=15,'aria-label':'减小字号'}),
+      btn(font+'',()=>resize(defaultSize-size),{title:'还原默认字号','aria-label':'还原默认字号'}),
+      btn('＋',()=>resize(1),{disabled:font>=22,'aria-label':'增大字号'})))
+   }
+   ui.registerTurnView({id:'windfall-night',label:'浮生长卷 · 夜樱',render:p=>p.turn>0?h(Scroll,p):null})
+  }}
+ }
+})

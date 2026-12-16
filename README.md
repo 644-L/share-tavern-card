@@ -1,5 +1,44 @@
 # 幻想乡浮生 · 风物篇
 
+<p align="center"><b>夜樱长卷　·　2.0 先行版</b></p>
+
+![薄雾中的红魔馆。第 1 天，门卫把一半肉包递给了你。](NightSakura/gallery/mist.jpg)
+
+> 湖雾把铁门外的路遮了个干净。门卫把刚分开的肉包递给你一半，热气从纸缝里直往上钻。门上的小铃忽然响了，她赶紧把自己那份藏到背后。
+>
+> **红美铃**　“要是有人来问，就说我在招待客人。对了，客人总得有个名字吧？”
+
+这是二十个开场中的第三幕《门房的半份点心》。你可以先告诉美铃自己的名字，也可以陪她等一等，看看是谁摇响了门铃。
+
+[**体验夜樱长卷 2.0**](NightSakura/README.md)　·　[离线翻看二十个开场](NightSakura/README.md#离线赏阅)　·　[构建与验证](NightSakura/README.md#从源码构建)　·　[直接下载风物篇 1.1](#风物篇-11)
+
+**2.0 当前为候选版。** 本分支提供可重建的源码与配图。原生包附带可选的长卷正文插件，标准包保留相同的玩法和夜樱状态面板。已有存档请另存，体验时新开一局。
+
+## 一半点心，一程山水
+
+![长卷正文，楼层上方可查看旅图、人物、手记与景色，下方可调宽度和字号](NightSakura/gallery/reader.jpg)
+
+读到一半，想知道这座洋馆在湖的哪一边，就翻开旅图。想多认识守门人，就在人物页搜「美铃」。等你决定好要说的话，仍然回到酒馆的输入框里写。
+
+| 翻开地图，看看下一站 | 在门边，先认一张脸 |
+|:---:|:---:|
+| [![幻想乡全境，图钉模式](NightSakura/gallery/atlas.jpg)](NightSakura/gallery/atlas.jpg) | [![红美铃小传与人物卷轴](NightSakura/gallery/portrait.jpg)](NightSakura/gallery/portrait.jpg) |
+| **记住一个有约的日子** | **从村东的小屋开始安家** |
+| [![五月四日，红魔馆花园茶会](NightSakura/gallery/calendar.jpg)](NightSakura/gallery/calendar.jpg) | [![木瓦小屋与五期营建图册](NightSakura/gallery/house.jpg)](NightSakura/gallery/house.jpg) |
+
+<details>
+<summary>再看两处风景 · 雨夜的魔法森林与势力绘卷</summary>
+
+![第四幕，魔法森林的暴雨之夜](NightSakura/gallery/rain.jpg)
+
+![势力绘卷，查阅与博丽神社的往来](NightSakura/gallery/factions.jpg)
+
+</details>
+
+截图取自候选卡的开场数据和实际界面组件。长卷图使用独立阅读预览，展示单个楼层。房屋图为营建预览。所有配图由 AI 生成，本作是《东方 Project》非官方同人作品。
+
+## 风物篇 1.1
+
 **《东方 Project》非官方同人创作 · 全部配图均由 AI 生成 · 战力仅用于本卡游玩**
 
 **如果今天没有异变，你想在幻想乡怎么过这一天？**

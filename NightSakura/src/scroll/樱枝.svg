@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+ <defs>
+  <path id="petal" d="M0 0Q-11-9-3-14L0-12L3-14Q11-9 0 0" fill="#e9a2ae" stroke="#f8c99c" stroke-width=".6"/>
+  <g id="b"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3.7" fill="#943445"/><circle r="2.5" fill="none" stroke="#ffda88" stroke-dasharray=".9 1.2"/></g>
+ </defs>
+ <g opacity=".4" stroke="#cc906b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path stroke-width="4" d="M-14 283Q24 238 59 225L85 198L115 189L151 158L164 138"/>
+  <path stroke-width="2" d="M-4 257L24 236L51 197L59 158L68 150L73 130M88 199L126 195L153 191L176 175L213 164M130 175L136 150L162 124L165 96M148 160L191 124L206 122L233 102L252 97M85 199Q97 153 109 149L128 122"/>
+  <path d="M59 158L47 127L54 109M105 153L108 124L92 104M115 190L154 184L186 159L220 147L232 125M202 121L216 93L232 84M140 143L144 108L152 98M157 187L190 192L207 184M48 198L36 165L44 146M215 108L253 87L267 58M165 102L185 76M162 132Q173 110 199 103"/>
+ </g>
+ <g opacity=".29">
+  <use href="#b" transform="translate(56 151) rotate(-7)"/><use href="#b" transform="translate(78 133) scale(.7)"/>
+  <use href="#b" transform="translate(102 119) rotate(12) scale(.66)"/><use href="#b" transform="translate(106 152) rotate(44) scale(.96)"/>
+  <use href="#b" transform="translate(129 164) rotate(26) scale(.6)"/><use href="#b" transform="translate(151 131) rotate(9) scale(1.2)"/>
+  <use href="#b" transform="translate(174 109) rotate(36) scale(.88)"/><use href="#b" transform="translate(180 133) scale(.67)"/>
+  <use href="#b" transform="translate(223 89) rotate(-23) scale(.68)"/><use href="#b" transform="translate(239 101) scale(.9)"/>
+  <use href="#b" transform="translate(184 160) rotate(7) scale(.86)"/><use href="#b" transform="translate(196 181) scale(.6)"/>
+  <use href="#b" transform="translate(158 187) rotate(-30) scale(.78)"/><use href="#b" transform="translate(60 208) rotate(26) scale(1.22)"/>
+  <use href="#b" transform="translate(33 186) scale(.75)"/><use href="#b" transform="translate(91 196) scale(.5)"/>
+ </g>
+ <g opacity=".36">
+  <use href="#petal" transform="translate(205 68) rotate(62) scale(.78)"/><use href="#petal" transform="translate(231 193) rotate(142) scale(.67)"/>
+  <use href="#petal" transform="translate(134 231) rotate(54) scale(.84)"/><use href="#petal" transform="translate(270 166) rotate(121) scale(.64)"/>
+  <use href="#petal" transform="translate(80 67) rotate(32) scale(.58)"/><use href="#petal" transform="translate(171 253) rotate(228) scale(.55)"/>
+ </g>
+</svg>
