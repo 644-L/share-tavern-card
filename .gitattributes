@@ -1,0 +1,6 @@
+# Preserve byte-for-byte artwork and importable cards across platforms.
+*.zip binary
+*.charx binary
+*.png binary
+*.jpg binary
+*.webp binary
