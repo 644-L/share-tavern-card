@@ -1,6 +1,6 @@
 # 幻想乡浮生 · 夜樱长卷
 
-**候选版 0.16.17**　[回到首页](../README.md) · [开场预览](#离线赏阅) · [查看源码](src/card.json) · [核对记录](CHECKS.md)
+[**下载先行版 0.16.17**](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17)　[回到首页](../README.md) · [开场预览](#离线赏阅) · [查看源码](src/card.json) · [核对记录](CHECKS.md)
 
 ![第 1 天，暴雨中的魔法森林](gallery/rain.jpg)
 
@@ -64,6 +64,10 @@ python -X utf8 preview.py
 
 《东方 Project》非官方、非商业同人作品。配图借助 AI 生成。战力、地理连通、日程、气候奇景、关系和房屋设计均含同人演绎。以作品原文核对设定，勿据此认定角色固定行踪或官方胜负。
 
-本版基于《幻想乡浮生》正式卡 0.16.17，保留既有开场、人物设定和世界书文字。原卡为 punchchildren 的 *Touhou Grand Gensokyo Adventure*，世界书沿革包括 hebelover 的 *Touhou-AkyuuKnowledge*。原卡说明还提及 pitanon 的叙事者描述。卡内保留原作者说明及改版记录。详见[创作与来源说明](../README.md#免责声明与创作说明)。
+本版基于《幻想乡浮生》正式卡 0.16.17，保留既有开场、人物设定和世界书文字。原卡为 [punchchildren 的 Touhou Grand Gensokyo Adventure](https://chub.ai/characters/punchchildren/grand-gensokyo-adventure-dd7ffd91)。世界书《Akyuu’s Knowledge》由 bunyear 为 NovelAI 创作，[hebelover 将它移植为 Touhou-AkyuuKnowledge](https://characterhub.org/lorebooks/hebelover/Touhou-AkyuuKnowledge)。原卡说明还提到借鉴了 pitanon 的叙事者描述。感谢 ZUN、上海爱丽丝幻乐团、THBWiki 和长期整理东方资料的同好。如有署名或使用方面的问题，欢迎通过仓库 Issues 联系我处理。
+
+[**🌸 幻想乡万象录 · 东方知识库**](https://github.com/644-L/touhou-gensokyo--kb)　·　[直接在线逛逛](https://644-l.github.io/touhou-gensokyo--kb/)
+
+卡内保留原作者说明及改版记录。详见[创作与来源说明](../README.md#免责声明与创作说明)。
 
 另参见[资料库的来源与许可说明](https://github.com/644-L/touhou-gensokyo--kb/blob/main/NOTICE.md)、[人物资料逐页来源](https://github.com/644-L/touhou-gensokyo--kb/blob/main/characters/SOURCES.md)与[各卷地理依据](https://github.com/644-L/touhou-gensokyo--kb/blob/main/locations/atlas/SOURCES.md)。人物页保留资料链接。THBWiki 页面贡献者的文字按原页标注，未另行声明的适用 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)。本项目不对原作、引文及其他作者的内容另行授权。

@@ -2,6 +2,12 @@
 
 <p align="center"><b>薄雾里的红魔馆　·　先行版</b></p>
 
+[**🌸 幻想乡万象录 · 东方知识库**](https://github.com/644-L/touhou-gensokyo--kb)　·　[直接在线逛逛](https://644-l.github.io/touhou-gensokyo--kb/)
+
+如果今天只想逛逛幻想乡，可以先去知识库，不用安装酒馆。从[雾之湖](https://644-l.github.io/touhou-gensokyo--kb/world/)出发，换个时间看看湖上有谁。也可以在[众生星官图](https://644-l.github.io/touhou-gensokyo--kb/constellation/)里从琪露诺开始，沿着人物关系找找看，几步能走到八云紫？
+
+[**下载夜樱长卷 0.16.17**](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17)　·　[两个包怎么选](NightSakura/README.md#选一个版本)
+
 ![薄雾中的红魔馆。第 1 天，门卫把一半肉包递给了你。](NightSakura/gallery/mist.jpg)
 
 你在红魔馆外踩断了一截枯枝。门卫从瞌睡里惊醒，眼睛还闭着，马步已经扎好了。
@@ -77,7 +83,7 @@
 - **战力与胜负**　本卡的分档、成长曲线、能力边界、对战推演及数值是为了让长期游玩有一致的裁定依据，包含个人理解与同人补完。它们不代表官方排名、角色人气、原作战绩或跨作品胜负。符卡规则、交手目的、场地、状态和信息差都可能改变结果。某次对局的胜负只属于那一局，不宜拿来给角色或喜爱她们的玩家下结论。
 - **AI 配图**　风物篇的封面、人物头像、场景、地图与家宅插画等全部配图均由 AI 生成，未将其作为手绘或官方美术展示。服装、外貌、建筑和地理细节可能与原作存在差异，也可能出现生成瑕疵。请勿将其当作原作考据依据。这些图像作为卡片和预览的组成部分随包提供，不另行授予素材再利用权。
 - **设定与模型输出**　同人补充包含历法、物价、势力态度和人物关系等。模型可能误认行动者、混淆日期或漏记变化。生成内容不代表原作者、项目维护者或工具作者的观点。测试结果仅反映所列版本和样本。
-- **引用与反馈**　本项目早期参考的卡片包括 punchchildren 的 *Grand Gensokyo Adventure*，早期世界书资料来源包括 hebelover 的 *Touhou-AkyuuKnowledge*，图鉴参考 [THBWiki](https://thwiki.cc/)。风物篇 1.1 重写了开场、人物索引与同场互动。夜樱长卷 沿用正式卡的开场及世界书，包含早期改编文字，另见[夜樱长卷来源说明](NightSakura/README.md#署名和边界)。列出来源说明项目沿革，不代表已获原卡或第三方资料的转载许可。如发现归属、事实或技术问题，欢迎通过本仓库 Issues 提供公开出处或最小复现步骤。请勿上传私人聊天、完整存档、账号或密钥。
+- **引用与反馈**　原卡为 [punchchildren 的 Touhou Grand Gensokyo Adventure](https://chub.ai/characters/punchchildren/grand-gensokyo-adventure-dd7ffd91)。世界书《Akyuu’s Knowledge》由 bunyear 为 NovelAI 创作，[hebelover 将它移植为 Touhou-AkyuuKnowledge](https://characterhub.org/lorebooks/hebelover/Touhou-AkyuuKnowledge)。原卡说明还提到借鉴了 pitanon 的叙事者描述。图鉴参考 [THBWiki](https://thwiki.cc/)。风物篇 1.1 重写了开场、人物索引与同场互动。夜樱长卷 沿用正式卡的开场及世界书，包含早期改编文字，另见[夜樱长卷来源说明](NightSakura/README.md#署名和边界)。列出来源说明项目沿革，不代表已获原卡或第三方资料的转载许可。如发现归属、事实或技术问题，欢迎通过本仓库 Issues 提供公开出处或最小复现步骤。请勿上传私人聊天、完整存档、账号或密钥。
 
 ![红魔馆的门房与随身面板](Windfall/红魔馆开场预览.jpg)
 
