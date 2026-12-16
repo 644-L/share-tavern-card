@@ -19,7 +19,7 @@ def main():
             (page/key).write_bytes(body)
     openings=[d['first_mes'],*d['alternate_greetings']]
     scenes=[unpack(json.loads(line.split('<initvar>')[1].split('</initvar>')[0])) for line in openings]
-    intro=[line.split('<initvar>')[0].strip().replace('{{user}}','旅人') for line in openings]
+    intro=[re.sub(r'<!--.*?-->','',line.split('<initvar>')[0],flags=re.S).strip().replace('*','').replace('{{user}}','旅人') for line in openings]
     data=js([scenes,intro]).replace('<',r'\u003c')
     script="""<script>
 const [scenes,prologues]=DATA;
@@ -34,9 +34,9 @@ function selectOpening(){
 }
 window.addEventListener('load',selectOpening);
 </script>""".replace('DATA',data)
-    menu=''.join(f'<option value="{i}" {"selected" if i==2 else ""}>{i+1:02}　{escape(t.splitlines()[0].lstrip("# "))}</option>' for i,t in enumerate(intro))
+    menu=''.join(f'<option value="{i}" {"selected" if i==2 else ""}>{i+1:02}　{escape(scenes[i]['剧情']['当前地点'])}</option>' for i in range(len(scenes)))
     toolbar="""<section style="padding:12px 4%;background:#201722;color:#f2d59f;font:16px/1.7 serif">
-    <label>风物篇 · 离线赏阅　<select style="padding:6px;color:inherit;background:#251926" id="opening" onchange="selectOpening()">MENU</select></label>
+    <label>夜樱长卷 · 离线赏阅　<select style="padding:6px;color:inherit;background:#251926" id="opening" onchange="selectOpening()">MENU</select></label>
     <details><summary>展开开场白</summary><p id="openingText" style="white-space:pre-wrap"></p></details>
     <small>非官方同人作品 · AI 配图 · 仅展示开场初值，离线预览不会写入酒馆。</small></section>""".replace('MENU',menu)
     html=hud.split('\n',1)[1].rsplit(chr(96)*3,1)[0].replace('embeded://assets/','assets/')

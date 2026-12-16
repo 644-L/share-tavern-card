@@ -54,9 +54,10 @@ def make_scroll(art):
         if k not in portraits:continue
         for alias in [v.get('title'),*v.get('aliases',[])]:
             if alias and alias not in portraits:aliases.setdefault(alias,k)
-        bio[k]=v.get('facts',{})
+        bio[k]={label:str(val)[:160] for label,val in v.get('facts',{}).items() if label in ['种族','能力','职业','住所']}
     short=hud.split('const portraitAliases = {')[1].split('};')[0]
     aliases.update({a:k for k,a in re.findall(r"(\w+):'([^']+)'",short) if k in portraits})
+    aliases['因幡天为']='因幡帝'
     _,_,w,h,pins=json.loads(read('map.json'))
     data=dict(places=places,portraits=portraits,aliases=aliases,bio=bio,pins={k:[x*100/w,y*100/h] for k,(x,y) in pins.items()})
     skin=read('夜樱.css')
