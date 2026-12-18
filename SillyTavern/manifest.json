@@ -1,0 +1,6 @@
+{
+ "display_name":"幻想乡浮生 · 夜樱长卷",
+ "loading_order":88,"requires":[],"optional":[],
+ "js":"index.js","css":"style.css","version":"0.2.0","author":"644-L",
+ "generate_interceptor":"fsNightPrepare"
+}

@@ -1,0 +1,106 @@
+body[data-fs-night]{--fs-gold:#edc990;--SmartThemeBodyColor:#efe0d6;--SmartThemeBlurTintColor:#1d1721eb;--SmartThemeBorderColor:#79525c;--SmartThemeQuoteColor:#f4c3b8}
+body[data-fs-night] :is(#chat,#send_form,#top-bar,#left-nav-panel,#right-nav-panel){background:linear-gradient(130deg,#261c28ef,#15141efa);border-color:#785051}
+body[data-fs-night] #chat .mes{background:transparent;border:0}
+body[data-fs-night] #chat .mes_text{color:#f0e3d4;line-height:1.8;font-family:"Noto Serif SC",SimSun,serif}
+body[data-fs-night] #chat .fs-prose .mes_text{font-size:var(--fs-font)}
+body[data-fs-night] #chat :is(.fs-prose q,.mes[is_user=true] .mes_text){font-size:1.06em}
+body[data-fs-night] #send_textarea{color:#f0e3d4;background:transparent}
+body[data-fs-night][data-fs-width=wide] #sheld{width:min(96vw,1240px)}
+body[data-fs-night][data-fs-width=full] #sheld{width:98vw}
+#fs-bar{display:flex;align-items:center;gap:8px;padding:4px 9px;background:#211923;color:#dfb99b;font:14px/1.45 SimSun,serif;border-block:1px solid #67404b}
+body[data-fs-night] #chat .fs-portrait>p:has(img){margin:0;flex:none}
+body[data-fs-night] #chat .fs-portrait>p img{width:2.5em!important;height:2.5em!important}
+body[data-fs-night] #chat .fs-portrait>div{font-size:calc(var(--fs-font) + 1px)!important}
+body[data-fs-night] #chat .fs-portrait>div p{margin:0}
+#fs-bar label{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;margin:0}
+#fs-bar [hidden]{display:none}
+#fs-bar span{flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#fs-bar select{max-width:35%;width:auto;margin:0;font-size:13px}
+#fs-bar button,#fs-panel button{border:1px solid #96676a;color:#f8d6ae;background:#432b36;border-radius:6px;cursor:pointer;padding:5px 9px}
+#fs-panel{width:min(1180px,97vw);height:94dvh;margin:auto;padding:5px;border:1px solid #997461;border-radius:12px;background:#191520}
+#fs-panel::backdrop{background:#090610ad}
+#fs-panel iframe{display:block;width:100%;height:calc(100% - 38px);border:0;margin-top:4px}
+#fs-panel button{float:right;margin-bottom:4px}
+@media(prefers-reduced-motion:no-preference){body[data-fs-night] .fs-scroll{animation:fsArrival .28s ease-out}}
+@keyframes fsArrival{from{opacity:.65;transform:translateY(3px)}}
+
+body.nightspread{--nw:clamp(235px,20vw,355px);--ntop:48px;--ngold:#efd1a0;--nline:#b8817850}
+body.nightspread[data-fs-night] #sheld{width:calc(100vw - 2 * var(--nw))!important;max-width:none!important;left:var(--nw)!important;right:auto!important;transform:none!important;margin:0!important}
+#nightpanes aside{position:fixed;z-index:1100;height:calc(100dvh - var(--ntop));width:var(--nw);top:var(--ntop);bottom:0;background:linear-gradient(155deg,#2a1e28,#15131d 53%,#231922);color:#efdfd2;font:16px/1.8 "Noto Serif SC","SimSun",serif;box-sizing:border-box;display:flex;flex-direction:column}
+#nightpanes .nl{left:0;border-right:1px solid var(--nline)}
+#nightpanes .nr{right:0;border-left:1px solid var(--nline)}
+#nightpanes nav{display:flex;justify-content:space-around;border-block:1px solid var(--nline);padding-inline:10px}
+#nightpanes button{font:inherit;background:transparent;border:0;color:#bba59c;padding:10px 6px;cursor:pointer;letter-spacing:.1em}
+#nightpanes :is(button:hover,button[aria-pressed=true]){color:var(--ngold);text-shadow:0 0 15px #ffbb8790}
+#nightpanes nav button[aria-pressed=true]{box-shadow:inset 0 -2px #e19991}
+#nightpanes aside section{padding:0 21px 28px;overflow:auto;scrollbar-width:thin;flex:1}
+#nightpanes .nview{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:end;margin:0 -21px 8px;padding:0 21px 16px;height:clamp(175px,25vh,300px);background:linear-gradient(#271722,#201923)}
+#nightpanes .nface{height:clamp(225px,35vh,445px)}
+#nightpanes .nview img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:-2;object-position:50% 25%}
+#nightpanes .nview:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#201923 0%,#1b1420ad 24%,transparent 65%)}
+#nightpanes h3{margin:5px 0 0;font:normal clamp(23px,1.9vw,35px)/1.45 STKaiti,KaiTi,serif;letter-spacing:.12em;color:#fff3de}
+#nightpanes em{color:var(--ngold);font:14px/1.4 SimSun,serif;letter-spacing:.17em}
+#nightpanes h4{color:#e4bb94;font:15px/1.5 SimSun,serif;letter-spacing:.13em;margin:24px 0 9px;display:flex;align-items:center;gap:10px}
+#nightpanes h4:before{content:'✦';color:#db9093}
+#nightpanes h4:after{content:'';flex:1;height:1px;background:var(--nline)}
+#nightpanes p{font-size:15px;line-height:1.85;margin:6px 0;color:#dbccc4;overflow-wrap:anywhere}
+#nightpanes .nline,#nightpanes .nact{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid #dc9f841f;font-size:15px;gap:10px;overflow-wrap:anywhere}
+#nightpanes small{font-size:14px;color:#bca49d;min-width:3em}
+#nightpanes .nact{color:#ead7c3;width:100%;text-align:left}
+#nightpanes .nact span{color:#e59a94}
+#nightpanes .nwho button{padding:2px 10px;border-left:2px solid #b17270}
+@media(max-width:1080px){body.nightspread[data-fs-night] #sheld{left:0!important;width:100vw!important}#nightpanes aside{display:none}#nighttoggle{display:none}}
+
+body.nightspread #chat .mes_text :is(em,i:not(.fa-solid)){color:#d6c6c2!important;font-style:normal}
+body.nightspread #chat .mes_text{line-height:1.92}
+body.nightspread #chat .mes_text p{margin-bottom:.85em}
+#nightpanes .nportrait{filter:brightness(.87) sepia(.08)}
+#nightpanes .nface:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#25182744,transparent 34%,transparent 70%,#25182733);z-index:-1}
+
+body.nightspread :is(#top-bar,#top-settings-holder,#rpg-companion-panel,#rpg-thought-panel,#rpg-mobile-toggle,#rpg-thought-icon,#rpg-alt-present-characters,#rpg-plot-buttons,#rpg-chat-music-player){display:none!important}
+body.nightspread[data-fs-night] #sheld{z-index:2!important;position:fixed!important;height:calc(100dvh - var(--ntop))!important;top:var(--ntop)!important;bottom:0!important;max-height:none!important;min-width:0!important;padding:0!important}
+#fs-headbar{box-sizing:border-box;display:flex;align-items:center;gap:12px;position:fixed;inset:0 0 auto;height:var(--ntop);z-index:1101;color:var(--ngold);background:linear-gradient(100deg,#32212c,#1a151e 44%,#271d29);padding:0 19px;border-bottom:1px solid var(--nline);font:15px/1.5 SimSun,serif}
+#fs-headbar strong{font:20px KaiTi,serif;letter-spacing:.17em}
+#fs-headbar small{color:#ceb4a4;border-left:1px solid var(--nline);padding-left:20px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;flex:1}
+#fs-headbar button{font:inherit;cursor:pointer;color:inherit;padding:5px 9px;background:none;border:none;white-space:nowrap}
+#fs-headbar button:hover,#fs-headbar button[aria-expanded=true]{color:#fff3d4;background:#673e5055}
+#fs-headbar [data-go=back]{border:1px solid var(--nline);border-radius:5px}
+#fs-headbar :is([hidden],[data-go=left],[data-go=right]),.nightfold #nightpanes aside{display:none}
+body.nightspread.nightfold[data-fs-night] #sheld{left:0!important;width:100vw!important}
+body.nightspread #fs-bar{min-height:36px}
+body.nightspread #chat .mes_text i.fa-solid{font-family:"Font Awesome 6 Free"}
+#nightpanes[data-scene=ember] aside{background:linear-gradient(155deg,#352228,#20161e 61%,#28191d)}
+#nightpanes[data-scene=shrine] aside{background:linear-gradient(#402531,#241921 68%)}
+#nightpanes[data-scene=home] aside{background:linear-gradient(#39282b,#251d1c)}
+#nightpanes[data-scene=incident] aside{background:linear-gradient(#451f39,#191329);--nline:#b46086a6}
+#fs-bar #fs-mode{max-width:106px;min-width:85px;color:#f1cda4}
+#fs-bar{min-width:0;flex-wrap:wrap}
+#fs-bar select{min-width:0}
+@media(max-width:1080px){
+ #fs-headbar{padding:0 8px;gap:4px}
+ #fs-headbar :is([data-go=left],[data-go=right]){display:block}
+ #fs-headbar [data-go=wide]{display:none}
+ #nightpanes[data-side=left] .nl,#nightpanes[data-side=right] .nr{display:flex;width:min(85vw,345px);box-shadow:0 20px 60px #05030bc9}
+}
+@media(max-width:720px){
+ #fs-headbar{justify-content:space-between;font-size:14px}
+ #fs-headbar :is(small,strong){display:none}
+ #fs-headbar button{padding:6px}
+ #fs-bar{gap:4px;padding:4px}
+ #fs-bar span{flex-basis:100%;order:9;font-size:12px}
+ #fs-bar select{max-width:30%}
+ #fs-bar button{font-size:12px;padding:5px}
+}
+
+body:not(:has(#siren-music-player)) #fs-headbar [data-go=music],
+body.nightspread:not(:has(#fs-headbar [data-go=music][aria-pressed=true])) #siren-music-player{display:none!important}
+#fs-headbar [data-go=music][aria-pressed=true]{color:white;background:#84425b}
+body.nightspread #sheld #chat{flex:1 1 auto;min-height:0}
+@media(max-width:420px){#fs-headbar{gap:0;padding:0 3px}#fs-headbar button{padding:5px 4px}}
+
+#nightpanes .nmini{display:block;width:100%;margin:24px 0 8px;padding:0;aspect-ratio:2;position:relative;overflow:hidden;border:1px solid var(--nline)}
+#nightpanes .nmini img{display:block;width:100%;height:100%;position:absolute;inset:0;opacity:.84}
+#nightpanes .nmini i{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:#fbc175;box-shadow:0 0 0 3px #8a2534,0 0 12px 4px #fff3de}
+#nightpanes .nmini span{position:absolute;bottom:0;right:0;background:#19121ee0;padding:4px 10px;color:var(--ngold);font-size:13px}
+#nightpanes .nlinks{display:flex;justify-content:space-between;margin-top:18px;border-block:1px solid var(--nline)}
+#nightpanes .nlinks button{font-size:14px;padding:8px 2px}

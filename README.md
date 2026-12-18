@@ -1,6 +1,6 @@
 # 幻想乡浮生 · 夜樱长卷
 
-**[下载 0.16.17 先行版](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17)**　·　[看开场和玩法](STORIES.md)　·　[逛逛幻想乡万象录](https://644-l.github.io/touhou-gensokyo--kb/)
+**[下载 SillyTavern 版 0.2.0（ZIP）](https://github.com/644-L/share-tavern-card/releases/download/st-v0.2.0/Fusheng-ST-0.2.0.zip)**　·　**[下载 DSH Tavern 版 0.16.17](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17)**　·　[看开场和玩法](STORIES.md)　·　[逛逛幻想乡万象录](https://644-l.github.io/touhou-gensokyo--kb/)
 
 > **《东方 Project》非官方同人改卡 · 免费交流 · 大量使用 AI 制作**
 >
@@ -25,6 +25,16 @@
 
 [安装、读档与常见问题](NightSakura/README.md)　·　[离线翻看二十个开场](NightSakura/README.md#离线赏阅)　·　[源码与构建](NightSakura/README.md#从源码构建)
 
+## 在 SillyTavern 开一局
+
+**[下载夜樱绘卷 ST 0.2.0 先行版](https://github.com/644-L/share-tavern-card/releases/download/st-v0.2.0/Fusheng-ST-0.2.0.zip)**　·　[安装图文说明与常见问题](SillyTavern/README.md)
+
+解压 ZIP，先把 `extensions/fusheng-night` 放入当前用户的扩展目录，再启动酒馆，导入 `characters` 里的 PNG 并允许角色正则。**只导入 PNG 会缺少世界书、面板和结算。** 每轮通常会多一次后台模型调用。
+
+[![旧地狱温泉街，左边是地点和旅图，中间是对话，右边是星熊勇仪和旅人信息](SillyTavern/gallery/spread.png)](SillyTavern/README.md)
+
+想多留点地方看正文，点「收起双栏」。想换预设或换角色，点右上角「返回酒馆」。两个平台的存档暂不互通。
+
 ## 想先逛逛幻想乡？
 
 不用装酒馆。可以去[雾之湖](https://644-l.github.io/touhou-gensokyo--kb/world/)看红魔馆亮灯，或在[星图](https://644-l.github.io/touhou-gensokyo--kb/constellation/?from=琪露诺&to=八云紫)上找找琪露诺和八云紫之间的联系。[东方知识库](https://github.com/644-L/touhou-gensokyo--kb)也可以单独收藏。
@@ -44,6 +54,8 @@
 [开发手记与性能实验](STORIES.md#从哪里读)
 
 ## 各版测到了哪里
+
+- [SillyTavern 0.2.0](SillyTavern/README.md#测试范围) 在 ST 1.19.0 上用模拟回复测过三种布局、结算、重抽与读档。尚未验证千轮长档。
 
 - [夜樱长卷 0.16.17](NightSakura/CHECKS.md)验证了两种包的导入、20 幕初值和模板，实玩抽查了开局资金、物品消耗和跨日。长档稳定性仍待验证。
 - [自用档的 1,400 多轮](LONG_SAVE.md)记录的是我自己的游玩经历。
