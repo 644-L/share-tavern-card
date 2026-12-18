@@ -1,6 +1,6 @@
 # 幻想乡浮生 · 夜樱长卷
 
-**[下载 SillyTavern 版 0.2.0（ZIP）](https://github.com/644-L/share-tavern-card/releases/download/st-v0.2.0/Fusheng-ST-0.2.0.zip)**　·　**[下载 DSH Tavern 版 0.16.17](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17)**　·　[看开场和玩法](STORIES.md)　·　[逛逛幻想乡万象录](https://644-l.github.io/touhou-gensokyo--kb/)
+**[下载 SillyTavern 版 0.2.0（ZIP）](https://github.com/644-L/share-tavern-card/releases/download/st-v0.2.0/Fusheng-ST-0.2.0.zip)**　·　**[下载 DSH Tavern 版 0.16.17 R2](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17-r2)**　·　[看开场和玩法](STORIES.md)　·　[逛逛幻想乡万象录](https://644-l.github.io/touhou-gensokyo--kb/)
 
 > **《东方 Project》非官方同人改卡 · 免费交流 · 大量使用 AI 制作**
 >
@@ -16,12 +16,14 @@
 
 ## 在 DSH Tavern 开一局
 
+**0.16.17 R2**　窄栏里的九页导航更紧凑了，旅图会跟随当前风景。「无缘冢」和「无缘塚」现在都能定位到同一处。阅读档案滚到底时，外面的聊天也不会跟着滑走。详见[更新说明](NightSakura/README.md#本次更新)。
+
 两个包共用 20 个开场、人物小传、旅图、天气和家宅。挑一个直接导入人物卡库，无需解压。已有存档请先另存，推荐新开一局。
 
 | 想怎样读故事 | 选一份下载 |
 | --- | --- |
-| 在正文里翻长卷、看人物和风景，附可选插件 | [DSHCARD · 243 MiB](https://github.com/644-L/share-tavern-card/releases/download/v0.16.17/NightSakura-0.16.17.dshcard) |
-| 沿用酒馆原生正文，保留夜樱面板 | [CHARX · 148 MiB](https://github.com/644-L/share-tavern-card/releases/download/v0.16.17/NightSakura-0.16.17.charx) |
+| 在正文里翻长卷、看人物和风景，附可选插件 | [DSHCARD · 243 MiB](https://github.com/644-L/share-tavern-card/releases/download/v0.16.17-r2/NightSakura-0.16.17-r2.dshcard) |
+| 沿用酒馆原生正文，保留夜樱面板 | [CHARX · 148 MiB](https://github.com/644-L/share-tavern-card/releases/download/v0.16.17-r2/NightSakura-0.16.17-r2.charx) |
 
 [安装、读档与常见问题](NightSakura/README.md)　·　[离线翻看二十个开场](NightSakura/README.md#离线赏阅)　·　[源码与构建](NightSakura/README.md#从源码构建)
 
@@ -57,7 +59,8 @@
 
 - [SillyTavern 0.2.0](SillyTavern/README.md#测试范围) 在 ST 1.19.0 上用模拟回复测过三种布局、结算、重抽与读档。尚未验证千轮长档。
 
-- [夜樱长卷 0.16.17](NightSakura/CHECKS.md)验证了两种包的导入、20 幕初值和模板，实玩抽查了开局资金、物品消耗和跨日。长档稳定性仍待验证。
+- [夜樱长卷 0.16.17 R2](NightSakura/CHECKS.md) 核对了两个包的归档内容、开局与历日规则，并在三种宽度下切换了九页。
+- [夜樱长卷 0.16.17 首版](NightSakura/CHECKS.md)验证了两种包的导入、20 幕初值和模板，实玩抽查了开局资金、物品消耗和跨日。长档稳定性仍待验证。
 - [自用档的 1,400 多轮](LONG_SAVE.md)记录的是我自己的游玩经历。
 - [风物篇 1.1](Windfall/README.md)是另一个独立版本。[连续五轮实测](Windfall/PLAYTEST.md)只对应这一版。
 

@@ -1,7 +1,7 @@
 {
   "name":"windfall-night-scroll",
   "description":"浮生 · 夜樱长卷，幻想乡浮生的深色连续阅读视图",
-  "version":"2.0.0-rc.2",
+  "version":"2.0.0-rc.3",
   "private":true,
   "type":"module",
   "exports":{".":"./index.mjs","./client":"./client.js"},

@@ -30,7 +30,7 @@
 /* A single host fragment can contain both types. Cancel its zoom on the badge row only. */
 .fs-scroll .fs-prose .dsh-tavern-inline-fragment>p:has(>span>[data-yk-dot]){zoom:calc(14px / var(--dsh-content-font-size,14px))}
 .fs-scroll .fs-prose :is(.fs-portrait>div,.dsh-tavern-inline-fragment>p:has(>span>[data-yk-dot])){
- font:400 calc(var(--fs-font) + 4px)/1.62 "Noto Serif SC","Songti SC",STSong,SimSun,serif!important;
+ font:400 calc(var(--fs-font) + 2px)/1.62 "Noto Serif SC","Songti SC",STSong,SimSun,serif!important;
  letter-spacing:.015em!important
 }
 .fs-scroll .fs-prose .dsh-tavern-inline-fragment>p>span:has(>[data-yk-dot]){font-size:.85em!important}

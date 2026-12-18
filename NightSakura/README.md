@@ -1,10 +1,21 @@
 # 幻想乡浮生 · 夜樱长卷
 
-[**下载先行版 0.16.17**](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17)　[回到首页](../README.md) · [开场预览](#离线赏阅) · [查看源码](src/card.json) · [核对记录](CHECKS.md)
+[**下载先行版 0.16.17 R2**](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17-r2)　[回到首页](../README.md) · [开场预览](#离线赏阅) · [查看源码](src/card.json) · [核对记录](CHECKS.md)
 
 ![第 1 天，暴雨中的魔法森林](gallery/rain.jpg)
 
 第四个开场里，你到魔理沙家避雨。坩埚里的药水溅出来，一颗彩斑蘑菇突然长出了两条腿，眼看就要钻进地板缝里。抓住它，魔理沙答应请你喝热蘑菇汤。
+
+## 本次更新
+
+R2 沿用卡内版本 0.16.17。原来的 20 个开场、523 条世界书和素材都保留。两个包都更新了面板。
+
+- 总览从 700 像素宽起保留风景叠图。九页导航在窄栏里更紧凑，旅图的缩放工具也收小了。
+- 旅图衔接当前风景，修复「无缘冢」异体字造成的总览配图和地图定位错误。
+- 档案详情滚到底时，限制滚动传递到外层酒馆。
+- DSHCARD 的夜樱长卷插件更新到 `2.0.0-rc.3`，玩家和人物对白统一比旁白大 2 像素。CHARX 沿用酒馆原生正文。
+
+[下载 R2](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17-r2) · [上一版](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17) · [核对记录](CHECKS.md)
 
 ## 0.16.17 开局与读档
 
