@@ -63,7 +63,6 @@
 - [夜樱长卷 0.16.17 R2](NightSakura/CHECKS.md) 核对了两个包的归档内容、开局与历日规则，并在三种宽度下切换了九页。
 - [夜樱长卷 0.16.17 首版](NightSakura/CHECKS.md)验证了两种包的导入、20 幕初值和模板，实玩抽查了开局资金、物品消耗和跨日。长档稳定性仍待验证。
 - [自用档的 1,400 多轮](LONG_SAVE.md)记录的是我自己的游玩经历。
-- [风物篇 1.1](Windfall/README.md)是另一个独立版本。[连续五轮实测](Windfall/PLAYTEST.md)只对应这一版。
 
 ## 免责声明与创作说明
 
@@ -71,6 +70,6 @@
 
 - **作品归属**　这是个人非商业同人实践。原作《东方 Project》及相关角色、设定的权利归上海爱丽丝幻乐团、ZUN 及相应权利人。本项目与原作官方、DSH Tavern 开发者及模型服务商均无隶属或背书关系。请遵守[东方 Project 二次创作指南](https://touhou-project.news/guideline/)。
 - **战力与胜负**　本卡的分档、成长曲线、能力边界、对战推演及数值是为了让长期游玩有一致的裁定依据，包含个人理解与同人补完。它们不代表官方排名、角色人气、原作战绩或跨作品胜负。符卡规则、交手目的、场地、状态和信息差都可能改变结果。某次对局的胜负只属于那一局，不宜拿来给角色或喜爱她们的玩家下结论。
-- **AI 配图**　风物篇的封面、人物头像、场景、地图与家宅插画等全部配图均由 AI 生成，未将其作为手绘或官方美术展示。服装、外貌、建筑和地理细节可能与原作存在差异，也可能出现生成瑕疵。请勿将其当作原作考据依据。这些图像作为卡片和预览的组成部分随包提供，不另行授予素材再利用权。
+- **AI 配图**　本卡的封面、人物头像、场景、地图与家宅插画等全部配图均由 AI 生成，未将其作为手绘或官方美术展示。服装、外貌、建筑和地理细节可能与原作存在差异，也可能出现生成瑕疵。请勿将其当作原作考据依据。这些图像作为卡片和预览的组成部分随包提供，不另行授予素材再利用权。
 - **设定与模型输出**　同人补充包含历法、物价、势力态度和人物关系等。模型可能误认行动者、混淆日期或漏记变化。生成内容不代表原作者、项目维护者或工具作者的观点。测试结果仅反映所列版本和样本。
-- **引用与反馈**　原卡为 [punchchildren 的 Touhou Grand Gensokyo Adventure](https://chub.ai/characters/punchchildren/grand-gensokyo-adventure-dd7ffd91)。世界书《Akyuu’s Knowledge》由 bunyear 为 NovelAI 创作，[hebelover 将它移植为 Touhou-AkyuuKnowledge](https://characterhub.org/lorebooks/hebelover/Touhou-AkyuuKnowledge)。原卡说明还提到借鉴了 pitanon 的叙事者描述。图鉴参考 [THBWiki](https://thwiki.cc/)。风物篇 1.1 重写了开场、人物索引与同场互动。夜樱长卷 沿用正式卡的开场及世界书，包含早期改编文字，另见[夜樱长卷来源说明](NightSakura/README.md#署名和边界)。列出来源说明项目沿革，不代表已获原卡或第三方资料的转载许可。如发现归属、事实或技术问题，欢迎通过本仓库 Issues 提供公开出处或最小复现步骤。请勿上传私人聊天、完整存档、账号或密钥。
+- **引用与反馈**　原卡为 [punchchildren 的 Touhou Grand Gensokyo Adventure](https://chub.ai/characters/punchchildren/grand-gensokyo-adventure-dd7ffd91)。世界书《Akyuu’s Knowledge》由 bunyear 为 NovelAI 创作，[hebelover 将它移植为 Touhou-AkyuuKnowledge](https://characterhub.org/lorebooks/hebelover/Touhou-AkyuuKnowledge)。原卡说明还提到借鉴了 pitanon 的叙事者描述。图鉴参考 [THBWiki](https://thwiki.cc/)。夜樱长卷沿用正式卡的开场及世界书，包含早期改编文字，另见[夜樱长卷来源说明](NightSakura/README.md#署名和边界)。列出来源说明项目沿革，不代表已获原卡或第三方资料的转载许可。如发现归属、事实或技术问题，欢迎通过本仓库 Issues 提供公开出处或最小复现步骤。请勿上传私人聊天、完整存档、账号或密钥。
