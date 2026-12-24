@@ -1,6 +1,6 @@
 # 幻想乡浮生 · 夜樱长卷
 
-**[下载 SillyTavern 版 0.2.0（ZIP）](https://github.com/644-L/share-tavern-card/releases/download/st-v0.2.0/Fusheng-ST-0.2.0.zip)**　·　**[下载 DSH Tavern 版 0.17.0](https://github.com/644-L/share-tavern-card/releases/tag/v0.17.0)**　·　[看开场和玩法](STORIES.md)　·　[逛逛幻想乡万象录](https://644-l.github.io/touhou-gensokyo--kb/)
+**[下载 SillyTavern 版 0.2.0（ZIP）](https://github.com/644-L/share-tavern-card/releases/download/st-v0.2.0/Fusheng-ST-0.2.0.zip)**　·　**[下载 DSH Tavern 版 0.17.1](https://github.com/644-L/share-tavern-card/releases/tag/v0.17.1)**　·　[看开场和玩法](STORIES.md)　·　[逛逛幻想乡万象录](https://644-l.github.io/touhou-gensokyo--kb/)
 
 > **《东方 Project》非官方同人改卡 · 免费交流 · 大量使用 AI 制作**
 >
@@ -16,14 +16,14 @@
 
 ## 在 DSH Tavern 开一局
 
-**0.17.0**　新增 131 幅山河拾景与 18 卷纪行，长卷升级到 `2.0.0`（支持本地复合地名识别与 61 卷旅图）；全卡人物完成去扁平化与现代口语精修，大幅精简提示词开销；势力系统重构为「自由游侠」牌面与真实优惠机制，补齐五档危局悬赏速查与 MVU 防臃肿结算规则。详见[更新说明](NightSakura/README.md#本次更新)。
+**0.17.1**　在 `0.17.0`（131 幅山河拾景与 18 卷纪行、长卷 `2.0.0`、全员现代口语、自由游侠势力与五档悬赏减负）基础上，彻底修复家宅扩建的采买、自备料抵扣、面板工期与后台结算 7 处衔接问题，并为 82 位核心/高频角色补全原著声纹纠偏与经典服装简述，避免对白走样或插画穿帮。详见[更新说明](NightSakura/README.md#本次更新)。
 
 两个包共用 20 个开场、人物小传、旅图、天气和家宅。挑一个直接导入人物卡库，无需解压。已有存档请先另存，推荐新开一局。
 
 | 想怎样读故事 | 选一份下载 |
 | --- | --- |
-| 在正文里翻长卷、看人物和风景，附可选插件 | [DSHCARD · 392 MiB](https://github.com/644-L/share-tavern-card/releases/download/v0.17.0/NightSakura-0.17.0.dshcard) |
-| 沿用酒馆原生正文，保留夜樱面板 | [CHARX · 210 MiB](https://github.com/644-L/share-tavern-card/releases/download/v0.17.0/NightSakura-0.17.0.charx) |
+| 在正文里翻长卷、看人物和风景，附可选插件 | [DSHCARD · 392 MiB](https://github.com/644-L/share-tavern-card/releases/download/v0.17.1/NightSakura-0.17.1.dshcard) |
+| 沿用酒馆原生正文，保留夜樱面板 | [CHARX · 210 MiB](https://github.com/644-L/share-tavern-card/releases/download/v0.17.1/NightSakura-0.17.1.charx) |
 
 [安装、读档与常见问题](NightSakura/README.md)　·　[离线翻看二十个开场](NightSakura/README.md#离线赏阅)　·　[源码与构建](NightSakura/README.md#从源码构建)
 
@@ -59,6 +59,7 @@
 
 - [SillyTavern 0.2.0](SillyTavern/README.md#测试范围) 在 ST 1.19.0 上用模拟回复测过三种布局、结算、重抽与读档。尚未验证千轮长档。
 
+- [夜樱长卷 0.17.1](NightSakura/CHECKS.md) 完成双包离线重建、脱敏核验、插件与面板脚本语法检查、20 幕开局与历日验收，并通过 73 条启用动态世界书 × 20 幕初值共 1,460 次 EJS 沙盒渲染回归（0 错误）。
 - [夜樱长卷 0.17.0](NightSakura/CHECKS.md) 完成双包离线重建、脱敏核验、插件与面板脚本语法检查，并在 DSH 模板沙盒中通过 73 条动态世界书 × 20 幕初值共 1,460 次渲染测试（0 错误）。
 - [夜樱长卷 0.16.17 R2](NightSakura/CHECKS.md) 核对了两个包的归档内容、开局与历日规则，并在三种宽度下切换了九页。
 - [夜樱长卷 0.16.17 首版](NightSakura/CHECKS.md)验证了两种包的导入、20 幕初值和模板，实玩抽查了开局资金、物品消耗和跨日。长档稳定性仍待验证。

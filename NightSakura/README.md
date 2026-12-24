@@ -1,6 +1,6 @@
 # 幻想乡浮生 · 夜樱长卷
 
-[**下载先行版 0.17.0**](https://github.com/644-L/share-tavern-card/releases/tag/v0.17.0)　[回到首页](../README.md) · [开场预览](#离线赏阅) · [查看源码](src/card.json) · [核对记录](CHECKS.md)
+[**下载先行版 0.17.1**](https://github.com/644-L/share-tavern-card/releases/tag/v0.17.1)　[回到首页](../README.md) · [开场预览](#离线赏阅) · [查看源码](src/card.json) · [核对记录](CHECKS.md)
 
 ![第 1 天，暴雨中的魔法森林](gallery/rain.jpg)
 
@@ -8,15 +8,13 @@
 
 ## 本次更新
 
-0.17.0 是一次面向剧情表现、旅图内容与系统体验的大版本更新，保留 20 个开场与 523 条世界书编号，素材扩充至 1,193 份。
+0.17.1 是在 `0.17.0` 基础上的系统修复与人物精修更新，保留 20 个开场、523 条世界书编号与 1,193 份素材：
 
-- **山河拾景与纪行绘卷**：新增 131 幅山河拾景、18 卷纪行故事卷与对应的 131 则纪行小景世界书，正文点名、观察或问路时按需带出；圣白莲正文小像更新为无斗笠定稿。
-- **夜樱长卷 `2.0.0`**：接入 43 卷地理卷 + 18 卷纪行卷与 131 幅拾景翻阅；与状态面板共用本地复合地名识别（「红魔馆·钟楼」与「命莲寺·钟楼」互不混淆）。
-- **人物去扁平化与现代口语重构**：169 条人物原著条目及核心演绎、系统提示词全面精修，去掉古风话本腔、翻译腔和脸谱标签，转向自然现代口语，同时显著降低每轮提示词 token 开销。
-- **自由游侠势力生态**：重构 21 家势力总则、据点权益、实时快照与面板「势力」页；声望带来真实折扣、免盘查、靠面子办事与内部高阶渠道，不再用硬门槛卡死教学、互动或软磨硬泡，也不自动跨势力扣分。
-- **五档悬赏与 MVU 防臃肿**：补齐 D–S 五档危局悬赏标准与面板只读速查；收紧 MVU 后台结算规则，禁止整数组重写、精简已完结工作簿保留条数并自动清理过期约定。
+- **家宅营建系统 7 项闭环修复**：修补扩建采买规则（支持经山城高岭全套代采与标准单价自备料折抵）、扩大建筑采购/议价触发词覆写盲区、理顺「筹建 → 开工 → 验收」后台结算与面板工期/明细展示，避免漏料、误算或卡阶段。
+- **82 位核心/高频角色原著声纹与经典服装精修**：逐条核对原著语态库，为 82 位核心及易写偏角色（黑谷山女、星熊勇仪、饕餮尤魔、蕾米莉亚、帕秋莉、魔理沙、铃仙、圣白莲、小伞等）补上原著自称/口吻纠偏与简明经典服装描写，并同步更新「已在场」主路由器，减少 OOC 粗豪腔/同人脸谱腔与生图服装穿帮。
+- **承袭 `0.17.0` 核心特性**：含 131 幅山河拾景与 18 卷纪行、夜樱长卷 `2.0.0` 本地复合地名识别、全员现代口语精修、自由游侠势力生态、五档悬赏速查与 MVU 防臃肿结算。
 
-[下载 0.17.0](https://github.com/644-L/share-tavern-card/releases/tag/v0.17.0) · [上一版 R2](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17-r2) · [核对记录](CHECKS.md)
+[下载 0.17.1](https://github.com/644-L/share-tavern-card/releases/tag/v0.17.1) · [上一版 0.17.0](https://github.com/644-L/share-tavern-card/releases/tag/v0.17.0) · [核对记录](CHECKS.md)
 
 ## 开局与读档
 
@@ -76,7 +74,7 @@ python -X utf8 preview.py
 
 《东方 Project》非官方、非商业同人作品。配图借助 AI 生成。战力、地理连通、日程、气候奇景、关系和房屋设计均含同人演绎。以作品原文核对设定，勿据此认定角色固定行踪或官方胜负。
 
-本版基于《幻想乡浮生》正式卡 0.17.0，保留既有开场、人物设定和世界书框架。原卡为 [punchchildren 的 Touhou Grand Gensokyo Adventure](https://chub.ai/characters/punchchildren/grand-gensokyo-adventure-dd7ffd91)。世界书《Akyuu’s Knowledge》由 bunyear 为 NovelAI 创作，[hebelover 将它移植为 Touhou-AkyuuKnowledge](https://characterhub.org/lorebooks/hebelover/Touhou-AkyuuKnowledge)。原卡说明还提到借鉴了 pitanon 的叙事者描述。感谢 ZUN、上海爱丽丝幻乐团、THBWiki 和长期整理东方资料的同好。如有署名或使用方面的问题，欢迎通过仓库 Issues 联系我处理。
+本版基于《幻想乡浮生》正式卡 0.17.1，保留既有开场、人物设定和世界书框架。原卡为 [punchchildren 的 Touhou Grand Gensokyo Adventure](https://chub.ai/characters/punchchildren/grand-gensokyo-adventure-dd7ffd91)。世界书《Akyuu’s Knowledge》由 bunyear 为 NovelAI 创作，[hebelover 将它移植为 Touhou-AkyuuKnowledge](https://characterhub.org/lorebooks/hebelover/Touhou-AkyuuKnowledge)。原卡说明还提到借鉴了 pitanon 的叙事者描述。感谢 ZUN、上海爱丽丝幻乐团、THBWiki 和长期整理东方资料的同好。如有署名或使用方面的问题，欢迎通过仓库 Issues 联系我处理。
 
 [**🌸 幻想乡万象录 · 东方知识库**](https://github.com/644-L/touhou-gensokyo--kb)　·　[直接在线逛逛](https://644-l.github.io/touhou-gensokyo--kb/)
 
