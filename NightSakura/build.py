@@ -40,7 +40,7 @@ def make_scroll(art):
         return json.JSONDecoder().raw_decode(hud.split('const '+tag,1)[1])[0]
     hd=parse('hd=')
     people=parse('portraitLore = ')['people']
-    files={'assets/atlas.png':art['atlas.png']}
+    files={}
     def asset(uri):
         path=uri.removeprefix('embeded://')
         key=path.removeprefix('assets/hud-')
@@ -58,15 +58,28 @@ def make_scroll(art):
     short=hud.split('const portraitAliases = {')[1].split('};')[0]
     aliases.update({a:k for k,a in re.findall(r"(\w+):'([^']+)'",short) if k in portraits})
     aliases['因幡天为']='因幡帝'
-    _,_,w,h,pins=json.loads(read('map.json'))
-    data=dict(places=places,portraits=portraits,aliases=aliases,bio=bio,pins={k:[x*100/w,y*100/h] for k,(x,y) in pins.items()})
+    maps=parse('maps=')
+    locations=set(places)-{'幻想乡总图'}
+    journeys=parse('journeys=')
+    groups=parse('sceneGroups=')
+    info=parse('sceneInfo=')
+    if locations!={k for m in maps if m[1] not in journeys for k in m[4]}|{k for group in groups.values() for k in group} or set(hd['maps'])!={m[1] for m in maps}:
+        raise ValueError('旅图分卷或拾景清单与素材不一致')
+    sheets=[[title,asset(hd['maps'][key]),{n:[x*100/w,y*100/h] for n,(x,y) in points.items()},journeys.get(key)] for title,key,w,h,points in maps]
+    scene_aliases=parse('sharedAliases=')
+    if not set(scene_aliases.values())<=locations:
+        raise ValueError('地点别名指向未知场景')
+    resolver=hud[hud.index('const lookupSceneKey ='):hud.index('const regionalPeople =')]
+    data=dict(info=info,groups=groups,places=places,portraits=portraits,aliases=aliases,bio=bio,sheets=sheets,sceneAliases=scene_aliases)
     skin=read('夜樱.css')
     for tag,file in [('BRANCH','樱枝.svg'),('MOON','月下.svg')]:
         skin=skin.replace('/*'+tag+'*/','url("data:image/svg+xml,'+quote(read(file))+'")')
     code=read('client.in')
-    for tag,val in [('ART',js(data)),('CSS',js(read('长卷.css'))),('SKIN',js(skin)),('WEATHER',read('weather.js'))]:
+    for tag,val in [('ART',js(data)),('CSS',js(read('长卷.css'))),('RESOLVE',resolver),('SKIN',js(skin)),('WEATHER',read('weather.js'))]:
         if code.count('/*'+tag+'*/')!=1:raise ValueError(tag)
         code=code.replace('/*'+tag+'*/',val)
+    if any(x in code for x in ['submitInput','setInput(','openOverlay','<textarea','base64,']):
+        raise ValueError('长卷客户端包含禁止片段')
     files.update({'client.js':code.encode(),'index.mjs':read('index.mjs').encode(),'package.json':read('package.json').encode()})
     return files
 

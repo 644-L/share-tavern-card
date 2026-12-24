@@ -81,7 +81,16 @@
 .fs-scroll .fs-detail form{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
 .fs-scroll .fs-detail form button{color:#ffdfaf;border:1px solid #c7975f;background:#693040;padding:5px 14px}
 .fs-scroll .fs-detail input{font:inherit;width:7em;padding:5px;border:1px solid var(--fs-line);background:#180f1b;color:inherit}
-.fs-scroll .fs-map{position:relative}
+.fs-scroll .fs-sheetBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
+.fs-scroll .fs-sheetBar :is(button,select),.fs-scroll .fs-sheetBack{color:#f3d8b0;background:#281a23;border:1px solid #866243;padding:5px 10px;font-size:15px;line-height:1.5;cursor:pointer}
+.fs-scroll .fs-sheetBar select{max-width:100%;min-width:0;flex:1;font:inherit}
+.fs-scroll .fs-sheetBar :is([aria-pressed=true],button:hover){color:#fff5dc;background:#733338}
+.fs-scroll .fs-sheetList{max-height:18vh;overflow:auto}
+.fs-scroll .fs-map{position:relative;width:fit-content;max-width:100%;margin:auto}
+.fs-scroll .fs-detail .fs-map img{display:block;max-height:56vh;max-width:100%;width:auto;height:auto;margin:0}
+.fs-scroll .fs-detail .fs-map .fs-pin::after{content:"";position:absolute;inset:-6px}
+.fs-scroll .fs-sheetBack{margin-bottom:12px}
+.fs-scroll .fs-detail[data-page=旅图] .fs-pic{max-width:100%;max-height:55dvh}
 .fs-scroll .fs-map img{width:100%;max-height:none}
 .fs-scroll .fs-map .fs-pin{position:absolute;transform:translate(-50%,-50%) rotate(45deg);width:10px;height:10px;padding:0;outline:1px solid #ecca8b;background:#321b22;box-shadow:0 1px 5px #180b12}
 .fs-scroll .fs-map .fs-pin:is(:hover,.here){background:#ba4232;outline:2px solid #ffe7ac}
@@ -159,3 +168,7 @@
 .fs-scroll:not([data-fs-motion=soft]) :is(.fs-head,.fs-tail) button,.fs-scroll:not([data-fs-motion=soft]) .fs-prose .dsh-tavern-image-preview img{transition:none}
 @container(max-width:470px){.fs-scroll .fs-tail{flex-wrap:wrap;gap:1px}.fs-scroll .fs-width{margin:0;gap:0}.fs-scroll .fs-tail .fs-motion{margin:0}.fs-scroll .fs-trace{margin-inline:4px}}
 @media(prefers-reduced-motion:reduce){.fs-scroll .fs-tools button:hover svg{transform:none}.fs-scroll :is(.fs-head,.fs-tail) button{transition:none}}
+
+.fs-scroll .fs-detail .fs-note{color:#dbc4ac;font-size:.91em;line-height:1.6;margin:8px 0;overflow-wrap:anywhere}
+.fs-scroll .fs-sheetBar select{width:0;min-width:7em;text-overflow:ellipsis}
+.fs-scroll .fs-sheetList button{overflow-wrap:anywhere;white-space:normal}

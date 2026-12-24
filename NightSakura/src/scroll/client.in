@@ -46,8 +46,16 @@ window.__ModuleLoader__.load({
    return ()=>{if(!--item.refs)item.dispose()}
   }
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null
-  const names=Object.keys(art.places).sort((a,b)=>b.length-a.length)
-  const keyOf=loc=>names.find(k=>String(loc||'').includes(k))
+  const placeKey=name=>name.trim().normalize('NFKC').toLowerCase()
+  const placeNames=new Map(Object.keys(art.places).filter(n=>n!=='幻想乡总图').map(n=>[placeKey(n),n]))
+  const placeAliases=new Map(Object.entries(art.sceneAliases))
+  /*RESOLVE*/
+  const keyOf=loc=>resolveScene(loc,'',true)
+  const pinFor=(pins,story,n)=>Object.hasOwn(pins,n)?n:Object.entries(story?.extra||{}).find(([,more])=>more.some(([k])=>k===n))?.[0]
+  const chartFor=place=>{
+   const index=art.sheets.findIndex(sheet=>place==='神灵庙'?sheet[0].startsWith('仙境来仪'):Object.hasOwn(sheet[2],place))
+   return index>=0?index:art.sheets.findIndex(([,,pins,story])=>pinFor(pins,story,place))
+  }
   const canon=s=>own(art.aliases,s)||s
   const btn=(label,click,attrs={})=>h('button',{type:'button',onClick:click,...attrs},label)
   const paths={
@@ -167,6 +175,7 @@ window.__ModuleLoader__.load({
     const [row,set]=R.useState(null),[tab,open]=R.useState(''),[who,person]=R.useState(''),[pin,select]=R.useState('')
     const [serial,bump]=R.useState(0), [history,result]=R.useState(null),[error,warn]=R.useState('')
     const banner=R.useRef(null),dialog=R.useRef(null),target=R.useRef(null),seq=R.useRef(0)
+    const [sheet,flip]=R.useState(0),[clean,hide]=R.useState(false),[view,showScene]=R.useState('')
     const loc=String(row?.location||''),place=keyOf(loc),parts=loc.split(/[·・›＞]/).filter(Boolean)
     const heading=parts.pop()||(row?'浮生记事':'幻想乡浮生')
     const when=[row?.day!=null?'第 '+row.day+' 天':'',row?.period].filter(Boolean).join('　')
@@ -213,7 +222,7 @@ window.__ModuleLoader__.load({
       const labels=banner.current.closest('.fs-scroll').querySelectorAll('.fs-prose .fs-portrait>div>b')
       setSpeakers(Array.from(labels,n=>n.textContent.trim()))
      }
-     person('');select('');result(null);open(name)
+     flip(Math.max(0,chartFor(place)));hide(false);showScene('');person('');select('');result(null);open(name)
     }
     async function jump(value){
      if(!Number.isSafeInteger(value)||value<1)return
@@ -225,11 +234,41 @@ window.__ModuleLoader__.load({
      }catch{if(ticket===seq.current)result({message:'读取失败，请稍后重试。'})}
     }
     function pane(){
-     if(tab==='赏景')return place?h('figure',{className:'fs-view'},h('img',{className:'fs-pic',src:url(art.places[place]),alt:place}),h('figcaption',null,loc)):h('p',null,'这里还没有收录配图。')
-     if(tab==='旅图')return h(R.Fragment,null,
-      h('div',{className:'fs-map'},h('img',{src:url('atlas.png'),alt:'幻想乡全境'}),
-       ...Object.entries(art.pins).map(([k,[x,y]])=>btn('',()=>select(k),{key:k,className:'fs-pin'+(loc.includes(k)?' here':''),title:k,'aria-label':k,onMouseEnter:()=>select(k),onFocus:()=>select(k),style:{left:x+'%',top:y+'%'}}))),
-      h('p',null,pin||loc||'点图钉查看地名'))
+     if(tab==='赏景'||tab==='旅图'){
+      const [title,file,pins,story]=art.sheets[sheet]
+      const current=pinFor(pins,story,place)
+      if(tab==='赏景'||view){
+       const name=view||place,meta=own(art.info,name)
+       const related=story?.extra[pin]||[]
+       const choices=pin?[[pin,pin],...related]:[]
+       const src=own(art.places,name)||(story&&Object.hasOwn(pins,name)?file:null)
+       return h('figure',{className:'fs-view'},
+        tab==='旅图'&&btn('‹ 返回旅图',()=>showScene(''),{className:'fs-sheetBack'}),
+        tab==='赏景'&&h('div',{className:'fs-sheetBar'},
+         h('select',{'aria-label':'翻看拾景',value:view,onChange:e=>showScene(e.target.value)},
+          h('option',{value:''},'此刻 · '+(loc||'尚未启程')),
+          ...Object.entries(art.groups).map(([g,group])=>h('optgroup',{key:g,label:g},...group.map(n=>h('option',{value:n,key:n},n))))),
+         chartFor(name)>=0&&btn('所在卷',()=>{flip(chartFor(name));select(name);showScene('');hide(false);open('旅图')})),
+        src?h('img',{className:'fs-pic',src:url(src),alt:name}):h('p',null,'这里还没有收录配图。'),
+        h('figcaption',null,view?name+' · 预览':loc),
+        tab==='旅图'&&choices.length>1&&h('div',{className:'fs-sheetBar'},...choices.map(([k,label])=>btn(label,()=>showScene(k),{key:k,'aria-pressed':name===k}))),
+        meta&&h('p',{className:'fs-note'},meta.join('　·　')))
+      }
+      const goto=i=>{flip(i);select('')}
+      const peek=k=>{select(k);showScene(current===k?place:k)}
+      return h(R.Fragment,null,
+       h('div',{className:'fs-sheetBar'},
+        h('select',{'aria-label':'切换绘卷',value:sheet,onChange:e=>goto(Number(e.target.value))},
+         ...['山河 · 地理卷','纪行 · 故事卷'].map((g,t)=>h('optgroup',{key:g,label:g},
+          ...art.sheets.map(([label,,,chapter],i)=>!!chapter===!!t?h('option',{value:i,key:i},i?label.replace(/ 01$/,''):'幻想乡全境'):null)))),
+        place&&btn('此刻',()=>{const i=chartFor(place);if(i<0){select('');showScene(place)}else{goto(i);select(place);hide(false)}}),
+        btn(clean?'退出净图':'净图',()=>hide(!clean),{'aria-pressed':clean})),
+       h('div',{className:'fs-map'},h('img',{src:url(file),alt:title,key:file}),
+        ...Object.entries(pins).map(([k,[x,y]])=>clean?null:btn('',()=>peek(k),{key:k,className:'fs-pin'+(current===k?' here':''),title:k,'aria-label':k,onMouseEnter:()=>select(k),onFocus:()=>select(k),style:{left:x+'%',top:y+'%'}}))),
+       !clean&&h('div',{className:'fs-sheetBar fs-sheetList'},...Object.keys(pins).map(k=>btn(k,()=>peek(k),{key:k,'aria-pressed':pin===k||!pin&&current===k}))),
+       !clean&&story&&h('p',{className:'fs-note'},story.caption))
+     }
+
      if(tab==='人物'){
       if(!who)return roster.length?h('div',{className:'fs-roster'},...roster.map(k=>{
        const photo=own(art.portraits,k)

@@ -1,6 +1,6 @@
 # 幻想乡浮生 · 夜樱长卷
 
-[**下载先行版 0.16.17 R2**](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17-r2)　[回到首页](../README.md) · [开场预览](#离线赏阅) · [查看源码](src/card.json) · [核对记录](CHECKS.md)
+[**下载先行版 0.17.0**](https://github.com/644-L/share-tavern-card/releases/tag/v0.17.0)　[回到首页](../README.md) · [开场预览](#离线赏阅) · [查看源码](src/card.json) · [核对记录](CHECKS.md)
 
 ![第 1 天，暴雨中的魔法森林](gallery/rain.jpg)
 
@@ -8,16 +8,17 @@
 
 ## 本次更新
 
-R2 沿用卡内版本 0.16.17。原来的 20 个开场、523 条世界书和素材都保留。两个包都更新了面板。
+0.17.0 是一次面向剧情表现、旅图内容与系统体验的大版本更新，保留 20 个开场与 523 条世界书编号，素材扩充至 1,193 份。
 
-- 总览从 700 像素宽起保留风景叠图。九页导航在窄栏里更紧凑，旅图的缩放工具也收小了。
-- 旅图衔接当前风景，修复「无缘冢」异体字造成的总览配图和地图定位错误。
-- 档案详情滚到底时，限制滚动传递到外层酒馆。
-- DSHCARD 的夜樱长卷插件更新到 `2.0.0-rc.3`，玩家和人物对白统一比旁白大 2 像素。CHARX 沿用酒馆原生正文。
+- **山河拾景与纪行绘卷**：新增 131 幅山河拾景、18 卷纪行故事卷与对应的 131 则纪行小景世界书，正文点名、观察或问路时按需带出；圣白莲正文小像更新为无斗笠定稿。
+- **夜樱长卷 `2.0.0`**：接入 43 卷地理卷 + 18 卷纪行卷与 131 幅拾景翻阅；与状态面板共用本地复合地名识别（「红魔馆·钟楼」与「命莲寺·钟楼」互不混淆）。
+- **人物去扁平化与现代口语重构**：169 条人物原著条目及核心演绎、系统提示词全面精修，去掉古风话本腔、翻译腔和脸谱标签，转向自然现代口语，同时显著降低每轮提示词 token 开销。
+- **自由游侠势力生态**：重构 21 家势力总则、据点权益、实时快照与面板「势力」页；声望带来真实折扣、免盘查、靠面子办事与内部高阶渠道，不再用硬门槛卡死教学、互动或软磨硬泡，也不自动跨势力扣分。
+- **五档悬赏与 MVU 防臃肿**：补齐 D–S 五档危局悬赏标准与面板只读速查；收紧 MVU 后台结算规则，禁止整数组重写、精简已完结工作簿保留条数并自动清理过期约定。
 
-[下载 R2](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17-r2) · [上一版](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17) · [核对记录](CHECKS.md)
+[下载 0.17.0](https://github.com/644-L/share-tavern-card/releases/tag/v0.17.0) · [上一版 R2](https://github.com/644-L/share-tavern-card/releases/tag/v0.16.17-r2) · [核对记录](CHECKS.md)
 
-## 0.16.17 开局与读档
+## 开局与读档
 
 自由开局请直接写明已有现金和随身物品。首轮结算后在「你」核对余额和行囊。预设开场已统一使用物品库存。日历按每月十日换算，过夜只推进游戏日。如需自定义起算日期，在首次行动前核对 MVU 的「活动 → 历日基准」，不要把面板折算后的日期反写进去。
 
@@ -29,8 +30,8 @@ R2 沿用卡内版本 0.16.17。原来的 20 个开场、523 条世界书和素�
 
 | 格式 | 适合谁 | 安装内容 |
 |---|---|---|
-| `.dshcard` · 约 243 MiB | 想在正文里翻长卷、看人物和风景 | 人物卡、夜樱面板、可选的 `windfall-night-scroll` 插件 |
-| `.charx` · 约 148 MiB | 习惯原生正文，想保留夜樱面板 | 人物卡和面板，含人物小像、旅图、天气与家宅，没有额外插件 |
+| `.dshcard` · 约 392 MiB | 想在正文里翻长卷、看人物和风景 | 人物卡、夜樱面板、可选的 `windfall-night-scroll` 2.0.0 插件 |
+| `.charx` · 约 210 MiB | 习惯原生正文，想保留夜樱面板 | 人物卡和面板，含人物小像、61 卷旅图与 131 拾景、天气与家宅，没有额外插件 |
 
 在 DSH Tavern 的「卡片 → 人物卡库」选择导入，选中完整文件，无需解压。给这张卡**新开一局**。首次发言前可以用开场箭头选另一幕。旧版 1.1 可以继续从原记录打开。跨版本旧档迁移尚未验证，请勿覆盖已有卡片。
 
@@ -55,7 +56,7 @@ R2 沿用卡内版本 0.16.17。原来的 20 个开场、523 条世界书和素�
 python -X utf8 build.py
 ```
 
-两个可导入包与 `SHA256SUMS.txt` 会写入 `dist/`。重复构建请另选空目录，例如 `python -X utf8 build.py dist-new`。图片文件以四个源归档保存，构建时统一核对引用。插件与面板分开读取素材，因此原生包会单独带一份长卷用图。
+两个可导入包与 `SHA256SUMS.txt` 会写入 `dist/`。重复构建请另选空目录，例如 `python -X utf8 build.py dist-new`。图片文件以六个源归档保存，构建时统一核对引用。插件与面板分开读取素材，因此原生包会单独带一份长卷用图。
 
 - [卡片主文件](src/card.json) 包含开场、初值、世界书和面板。修改玩法后请用独立新局复测。
 - [长卷源码](src/scroll/) 包含阅读样式、场景读取、天气、地图点位和装饰图形。
@@ -75,7 +76,7 @@ python -X utf8 preview.py
 
 《东方 Project》非官方、非商业同人作品。配图借助 AI 生成。战力、地理连通、日程、气候奇景、关系和房屋设计均含同人演绎。以作品原文核对设定，勿据此认定角色固定行踪或官方胜负。
 
-本版基于《幻想乡浮生》正式卡 0.16.17，保留既有开场、人物设定和世界书文字。原卡为 [punchchildren 的 Touhou Grand Gensokyo Adventure](https://chub.ai/characters/punchchildren/grand-gensokyo-adventure-dd7ffd91)。世界书《Akyuu’s Knowledge》由 bunyear 为 NovelAI 创作，[hebelover 将它移植为 Touhou-AkyuuKnowledge](https://characterhub.org/lorebooks/hebelover/Touhou-AkyuuKnowledge)。原卡说明还提到借鉴了 pitanon 的叙事者描述。感谢 ZUN、上海爱丽丝幻乐团、THBWiki 和长期整理东方资料的同好。如有署名或使用方面的问题，欢迎通过仓库 Issues 联系我处理。
+本版基于《幻想乡浮生》正式卡 0.17.0，保留既有开场、人物设定和世界书框架。原卡为 [punchchildren 的 Touhou Grand Gensokyo Adventure](https://chub.ai/characters/punchchildren/grand-gensokyo-adventure-dd7ffd91)。世界书《Akyuu’s Knowledge》由 bunyear 为 NovelAI 创作，[hebelover 将它移植为 Touhou-AkyuuKnowledge](https://characterhub.org/lorebooks/hebelover/Touhou-AkyuuKnowledge)。原卡说明还提到借鉴了 pitanon 的叙事者描述。感谢 ZUN、上海爱丽丝幻乐团、THBWiki 和长期整理东方资料的同好。如有署名或使用方面的问题，欢迎通过仓库 Issues 联系我处理。
 
 [**🌸 幻想乡万象录 · 东方知识库**](https://github.com/644-L/touhou-gensokyo--kb)　·　[直接在线逛逛](https://644-l.github.io/touhou-gensokyo--kb/)
 
